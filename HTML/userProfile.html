@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STOCKR — My Profile</title>
+  <meta name="description" content="Manage your STOCKR account profile, update your email, password, and student ID.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/userProfile.css">
+</head>
+<body>
+
+<div class="noise"></div>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="homePage.html" class="logo" data-text="STOCKR">STOCKR<span class="logo-dot">.</span></a>
+  <div class="nav-right">
+    <span class="nav-user-name" id="nav-user-name"></span>
+    <a href="adminDashboard.html" class="nav-back" id="nav-dashboard" style="display:none; color: var(--neon); border-color: rgba(0,255,224,0.3);">❖ DASHBOARD</a>
+    <a href="login.html" class="nav-back" id="nav-logout">◀ LOGOUT</a>
+    <div class="nav-badge">◉ MY PROFILE</div>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="page-wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 class="page-title">My Profile</h1>
+    <p class="page-sub">// MANAGE YOUR ACCOUNT SETTINGS & CREDENTIALS</p>
+  </div>
+
+  <!-- AVATAR / IDENTITY SECTION -->
+  <div class="avatar-section">
+    <div class="avatar-ring" id="avatar-initials">?</div>
+    <div class="avatar-info">
+      <div class="avatar-name" id="profile-name">Loading...</div>
+      <div class="avatar-email" id="profile-email">—</div>
+      <div class="avatar-badges">
+        <span class="badge badge-role" id="badge-role">—</span>
+        <span class="badge badge-id" id="badge-id" style="display:none">ID: —</span>
+        <span class="badge badge-active" id="badge-status">● ACTIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTIONS GRID -->
+  <div class="sections-grid">
+
+    <!-- ── ACCOUNT INFO (read-only) ── -->
+    <div class="card">
+      <div class="card-label">
+        <svg class="card-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        Account Info
+      </div>
+      <div class="info-row">
+        <span class="info-key">Full Name</span>
+        <span class="info-val highlight" id="info-name">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Student ID</span>
+        <span class="info-val" id="info-student-id">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Role</span>
+        <span class="info-val" id="info-role">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Account Status</span>
+        <span class="info-val" id="info-status">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Member Since</span>
+        <span class="info-val" id="info-created">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Last Login</span>
+        <span class="info-val muted" id="info-last-login">—</span>
+      </div>
+    </div>
+
+    <!-- ── UPDATE STUDENT ID ── -->
+    <div class="card">
+      <div class="card-label">
+        <svg class="card-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"/>
+        </svg>
+        Student / Staff ID
+      </div>
+      <form id="student-id-form" autocomplete="off">
+        <div class="field">
+          <label for="student-id-input">Student or Staff ID</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg fill="none" stroke="rgba(0,255,224,.5)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+              </svg>
+            </span>
+            <input type="text" id="student-id-input" placeholder="e.g. IT25100310" maxlength="20">
+          </div>
+          <div class="field-msg" id="student-id-msg"></div>
+        </div>
+        <button type="submit" class="btn-primary" id="student-id-btn">Update ID</button>
+      </form>
+    </div>
+
+    <!-- ── CHANGE EMAIL ── -->
+    <div class="card">
+      <div class="card-label">
+        <svg class="card-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        Change Email
+      </div>
+      <form id="email-form" autocomplete="off">
+        <div class="field">
+          <label for="current-email">Current Email</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg fill="none" stroke="rgba(0,255,224,.5)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </span>
+            <input type="email" id="current-email" readonly placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-email">New Email Address</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg fill="none" stroke="rgba(0,255,224,.5)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </span>
+            <input type="email" id="new-email" placeholder="new@email.com">
+          </div>
+          <div class="field-msg" id="new-email-msg"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="email-btn">Change Email</button>
+      </form>
+    </div>
+
+    <!-- ── CHANGE PASSWORD ── -->
+    <div class="card">
+      <div class="card-label">
+        <svg class="card-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        Change Password
+      </div>
+      <form id="password-form" autocomplete="off">
+
+        <div class="field">
+          <label for="new-pw">New Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg fill="none" stroke="rgba(0,255,224,.5)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </span>
+            <input type="password" id="new-pw" placeholder="Min. 8 chars, upper, number, symbol">
+            <button type="button" class="toggle-pw" onclick="togglePw('new-pw', this)">
+              <svg fill="none" stroke="rgba(255,255,255,.6)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Strength bar -->
+          <div class="strength-wrap" id="pw-strength-wrap">
+            <div class="strength-bar"><div class="strength-fill" id="pw-strength-fill"></div></div>
+            <div class="strength-label" id="pw-strength-label">Strength: —</div>
+          </div>
+          <div class="field-msg" id="new-pw-msg"></div>
+        </div>
+        <div class="field">
+          <label for="confirm-pw">Confirm New Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg fill="none" stroke="rgba(0,255,224,.5)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </span>
+            <input type="password" id="confirm-pw" placeholder="Repeat new password">
+            <button type="button" class="toggle-pw" onclick="togglePw('confirm-pw', this)">
+              <svg fill="none" stroke="rgba(255,255,255,.6)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="field-msg" id="confirm-pw-msg"></div>
+        </div>
+        <button type="submit" class="btn-primary" id="pw-btn">Change Password</button>
+      </form>
+    </div>
+
+  </div><!-- /sections-grid -->
+</div><!-- /page-wrap -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="../JS/userProfile.js"></script>
+</body>
+</html>
